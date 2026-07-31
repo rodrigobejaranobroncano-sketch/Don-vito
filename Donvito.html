@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Vito - Pollos & Parrillas | Huaraz</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a0802;
+            --bg-card: #281007;
+            --brand-maroon: #3d0c02;
+            --brand-orange: #d9531e;
+            --brand-gold: #f39c12;
+            --brand-yellow: #f1c40f;
+            --text-light: #fefefe;
+            --text-muted: #d1b8aa;
+            --border-color: #4a1c0d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- Header y Navegación --- */
+        header {
+            background-color: rgba(26, 8, 2, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--brand-orange);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+        }
+
+        .logo-img {
+            height: 65px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.4));
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--brand-gold);
+        }
+
+        /* --- Sección Principal (Hero) --- */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(26, 8, 2, 0.92), rgba(61, 12, 2, 0.85)),
+                        url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 90px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-logo {
+            width: 200px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(243, 156, 18, 0.5));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--brand-gold);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p.slogan {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-style: italic;
+            line-height: 1.8;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--brand-orange), var(--brand-gold));
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(217, 83, 30, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* --- Secciones Generales --- */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--brand-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--brand-orange);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Historia --- */
+        .history-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .history-text p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .highlight {
+            color: var(--brand-gold);
+            font-weight: 600;
+        }
+
+        .history-img {
+            width: 90%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--brand-orange);
+        }
+
+        /* --- Menú / Especialidades --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--brand-gold);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 22px;
+        }
+
+        .menu-card-body h3 {
+            color: var(--brand-gold);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .menu-card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--brand-maroon);
+            color: var(--brand-yellow);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* --- Ubicación y Contacto --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-box {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-box h3 {
+            color: var(--brand-gold);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-item-icon {
+            font-size: 1.5rem;
+        }
+
+        .info-item-text h4 {
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+
+        .info-item-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #100401;
+            border-top: 1px solid var(--border-color);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Adaptabilidad Móvil */
+        @media (max-width: 768px) {
+            .history-card, .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header>
+        <div class="nav-container">
+         <div class="logo">
+    <a href="#inicio" style="text-decoration: none; color: #ffffff; font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 4px;">
+        DON VITO
+    </a>
+</div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#especialidades">Especialidades</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+    <div class="hero-content">
+   <h1 style="font-family: 'Cinzel', serif; font-size: 3.5rem; color: #ffffff; text-transform: uppercase; letter-spacing: 6px; margin-bottom: 5px; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">
+    DON VITO
+</h1>
+    <p style="color: var(--brand-gold); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 25px;">
+        Pollos & Parrillas
+    </p>
+    <p class="slogan">"Ven y disfruta de nuestros sabrosos pollos a la brasa, y nuestras riquísimas parrillas en un amplio y acogedor local, con atención de primera. Los esperamos."</p>
+    <a href="#ubicacion" class="btn">¡Visítanos Hoy!</a>
+</div>
+    </section>
+
+    <!-- Historia -->
+    <section id="nosotros" class="section">
+        <div class="section-title">
+            <h2>Nuestra Historia</h2>
+        </div>
+        <div class="history-card">
+            <div class="history-text">
+                <p>Nuestra historia nace en el corazón de <span class="highlight">Huaraz</span>, inspirada en la tradición del buen comer y el calor de hogar que caracteriza a nuestra tierra.</p>
+                <p>El nombre de nuestra pollería rinde un cariñoso homenaje a <span class="highlight">Victoriano Broncano ("Don Vito")</span>, cuyo legado, esfuerzo y pasión por reunir a las familias inspiraron la creación de este espacio gastronómico.</p>
+                <p>En <strong>Don Vito Pollos & Parrillas</strong>, trabajamos día a día para brindar una experiencia inigualable: insumos de calidad, el sazón perfecto al carbón y la hospitalidad que mereces.</p>
+            </div>
+           <div style="text-align: center;">
+    <img src="foto_abuelo.jpg" alt="Victoriano Broncano - Don Vito" class="history-img">
+    <p style="color: var(--brand-gold); font-size: 0.9rem; margin-top: 10px; font-style: italic;">
+        Victoriano Broncano ("Don Vito"), inspiración de nuestra tradición.
+    </p>
+</div>
+        </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section id="especialidades" class="section">
+        <div class="section-title">
+            <h2>Nuestras Especialidades</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80" alt="Pollo a la Brasa">
+                <div class="menu-card-body">
+                    <span class="badge">Especialidad de la Casa</span>
+                    <h3>Pollo a la Brasa Tradicional</h3>
+                    <p>Doradito y crujiente por fuera, jugoso por dentro. Acompañado de papas doradas y nuestras cremas especiales.</p>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Parrilla Don Vito">
+                <div class="menu-card-body">
+                    <span class="badge">Para Compartir</span>
+                    <h3>Parrilla Mixta Don Vito</h3>
+                    <p>Cortes seleccionados de carne, chorizos, anticuchos y guarniciones preparadas en su punto exacto al carbón.</p>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Anticuchos">
+                <div class="menu-card-body">
+                    <span class="badge">Favorito</span>
+                    <h3>Anticuchos Tradicionales</h3>
+                    <p>Sazonados con ají panca y especias de la casa, servidos con papas doradas y choclo tierno.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion" class="section">
+        <div class="section-title">
+            <h2>Visítanos</h2>
+        </div>
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>📍 Información de Contacto</h3>
+                <div class="info-item">
+                    <div class="info-item-icon">🏠</div>
+                    <div class="info-item-text">
+                        <h4>Dirección</h4>
+                        <p>Av. Luzuriaga 483 - 2° piso (Altos de la Curacao)<br>Huaraz, Perú (043)</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">⏰</div>
+                    <div class="info-item-text">
+                        <h4>Horario de Atención</h4>
+                        <p>Lunes a Domingo: 12:00 PM - 10:30 PM</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-icon">✨</div>
+                    <div class="info-item-text">
+                        <h4>Ambiente</h4>
+                        <p>Local amplio, cómodo y acogedor con atención de primera clase.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="info-box" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <h3 style="margin-bottom: 15px;">🔥 El mejor sabor de Huaraz</h3>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Te esperamos en pleno centro de la ciudad para compartir en familia y amigos.</p>
+                <a href="https://maps.google.com" target="_blank" class="btn">Ver en Mapa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Don Vito - Pollos & Parrillas. Todos los derechos reservados.</p>
+        <p>Huaraz, Ancash, Perú</p>
+    </footer>
+
+</body>
+</html>
